@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Pitch · Андрей Бескровных · BioCompute</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+
+  <style>
+    :root {
+      --ink: #0a0a0a;
+      --paper: #fafaf7;
+      --accent: #1d6e8c;
+      --accent-2: #0a3d52;
+      --muted: #6b6b6b;
+      --line: #e5e5e0;
+    }
+
+    .reveal {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-size: 28px;
+      color: var(--ink);
+      background: var(--paper);
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.01em;
+    }
+
+    .reveal .slides { text-align: left; }
+    .reveal .slides > section,
+    .reveal .slides > section > section { padding: 0; height: 100%; }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: inherit;
+      color: var(--ink);
+      text-transform: none;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      margin: 0 0 0.4em 0;
+      line-height: 1.05;
+    }
+
+    .reveal h1 { font-size: 2.8em; }
+    .reveal h2 { font-size: 2em; }
+    .reveal h3 { font-size: 1.4em; color: var(--muted); font-weight: 500; }
+    .reveal h4 { font-size: 1em; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+
+    .reveal p { line-height: 1.5; }
+    .reveal strong { color: var(--ink); font-weight: 700; }
+    .reveal em { color: var(--accent); font-style: normal; font-weight: 600; }
+
+    .reveal .slide-number { font-size: 14px; color: var(--muted); background: transparent; }
+
+    .slide-pad { padding: 5vh 6vw; box-sizing: border-box; height: 100%; display: flex; flex-direction: column; }
+    .slide-pad.center { justify-content: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; height: 100%; }
+    .grid-2.align-center { align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2vw; }
+
+    .eyebrow {
+      font-size: 0.8em;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 600;
+      margin-bottom: 0.8em;
+    }
+
+    ul.clean { list-style: none; padding: 0; margin: 0; }
+    ul.clean li {
+      padding: 0.35em 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.95em;
+    }
+    ul.clean li:last-child { border-bottom: none; }
+    ul.clean li::before { content: "—"; color: var(--accent); margin-right: 0.6em; font-weight: 700; }
+
+    .big-num {
+      font-size: 4em;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--accent-2);
+    }
+    .big-num-label { font-size: 0.75em; color: var(--muted); margin-top: 0.4em; }
+    .stat-block { display: flex; flex-direction: column; }
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2vw; margin: 1.5em 0; }
+
+    .photo-full { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-contain { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .photo-cell { overflow: hidden; border-radius: 8px; }
+
+    table.compare { width: 100%; border-collapse: collapse; font-size: 0.78em; }
+    table.compare th, table.compare td {
+      text-align: left;
+      padding: 0.7em 0.9em;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    table.compare th {
+      font-size: 0.8em;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 600;
+      border-bottom: 2px solid var(--ink);
+    }
+    table.compare td.req { color: var(--muted); }
+    table.compare td.proof strong { color: var(--accent-2); }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7em;
+      padding: 0.25em 0.7em;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper);
+      margin: 0.2em 0.3em 0.2em 0;
+      letter-spacing: 0.02em;
+    }
+    .tag.outline { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+    .tag.accent { background: var(--accent); }
+
+    .quote {
+      font-size: 1.4em;
+      line-height: 1.35;
+      font-weight: 500;
+      color: var(--ink);
+      border-left: 4px solid var(--accent);
+      padding-left: 1em;
+      margin: 0.5em 0;
+    }
+
+    .cover {
+      background: var(--ink);
+      color: var(--paper);
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 40%, rgba(29,110,140,0.35) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 70%, rgba(10,61,82,0.4) 0%, transparent 55%),
+                  linear-gradient(135deg, #0a0a0a 0%, #0e1a22 100%);
+    }
+    .cover-inner {
+      position: relative;
+      z-index: 2;
+      padding: 6vh 6vw;
+      height: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cover h1 { color: var(--paper); font-size: 3.4em; max-width: 16ch; }
+    .cover h3 { color: var(--paper); opacity: 0.85; font-weight: 400; }
+    .cover .eyebrow { color: #4fb3d4; }
+    .cover .meta { font-size: 0.7em; color: var(--paper); opacity: 0.7; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .cover .domain-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2em;
+      margin-top: 2em;
+      max-width: 55em;
+    }
+    .cover .domain-cell {
+      border-top: 2px solid rgba(79,179,212,0.8);
+      padding-top: 0.7em;
+    }
+    .cover .domain-cell .domain {
+      font-size: 0.62em;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #4fb3d4;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.2em;
+    }
+    .cover .domain-cell .role {
+      font-size: 0.95em;
+      color: var(--paper);
+      font-weight: 700;
+      display: block;
+      line-height: 1.15;
+    }
+    .cover .domain-cell .project {
+      font-size: 0.7em;
+      color: var(--paper);
+      opacity: 0.7;
+      display: block;
+      margin-top: 0.2em;
+    }
+
+    .section-divider {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10vh 6vw;
+      height: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .section-divider h4 { color: #4fb3d4; }
+    .section-divider h1 { color: var(--paper); font-size: 3.5em; max-width: 18ch; }
+    .section-divider h3 { color: var(--paper); opacity: 0.6; font-weight: 400; max-width: 40ch; margin-top: 0.5em; }
+
+    .pills { margin: 0.8em 0; }
+
+    .links { font-size: 0.8em; color: var(--muted); }
+    .links code { background: #f0ede5; padding: 0.15em 0.5em; border-radius: 4px; font-size: 0.9em; }
+
+    .kicker-row {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.2em;
+      align-items: baseline;
+      padding: 0.55em 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .kicker-row:last-child { border-bottom: none; }
+    .kicker-year {
+      font-size: 0.9em;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      min-width: 6em;
+    }
+    .kicker-text strong { display: block; font-size: 1em; margin-bottom: 0.1em; }
+    .kicker-text span { color: var(--muted); font-size: 0.85em; }
+    .kicker-domain {
+      display: inline-block;
+      font-size: 0.65em;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-right: 0.5em;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .cover h1 { font-size: 2.4em; }
+    }
+
+    #mobile-hint {
+      display: none;
+      position: fixed;
+      top: 12px; left: 12px; right: 12px;
+      z-index: 9999;
+      background: var(--ink); color: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px; line-height: 1.4;
+      padding: 10px 14px; border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+    #mobile-hint .close { float: right; margin-left: 10px; cursor: pointer; color: #4fb3d4; font-weight: 700; }
+    @media (max-width: 768px) { #mobile-hint { display: block; } }
+
+    .arch-diagram {
+      background: #f6f3ea;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.2em;
+      font-family: "SF Mono", "Menlo", monospace;
+      font-size: 0.72em;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .arch-diagram .box {
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      padding: 0.4em 0.8em;
+      display: inline-block;
+      margin: 0.2em 0.3em 0.2em 0;
+      font-weight: 600;
+    }
+    .arch-diagram .box.accent { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+    .arch-diagram .box.muted { color: var(--muted); border-color: var(--muted); }
+    .arch-diagram .row { margin: 0.3em 0; }
+    .arch-diagram .group-label {
+      font-size: 0.85em;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      margin: 0.7em 0 0.2em 0;
+    }
+  </style>
+</head>
+<body>
+
+<div id="mobile-hint">
+  <span class="close" onclick="this.parentElement.style.display='none'">✕</span>
+  Презентация под десктоп. Лучше открыть с ноутбука. На мобилке — зумируйте, листайте свайпом.
+</div>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- 1. COVER -->
+    <section class="cover">
+      <div class="cover-inner">
+        <div>
+          <div class="eyebrow">BioCompute · Tech Lead pitch</div>
+          <div class="meta">Pitch artifact · April 2026</div>
+        </div>
+        <div>
+          <h1>Системы на стыке науки и production.</h1>
+          <h3>Математическая база. Performance-critical инженерия. AI-native pipeline. 0→1 builder.</h3>
+          <div class="domain-strip">
+            <div class="domain-cell">
+              <span class="domain">Scientific computing</span>
+              <span class="role">Research engineer</span>
+              <span class="project">Институт гидродинамики СО РАН</span>
+            </div>
+            <div class="domain-cell">
+              <span class="domain">High-load · Real-time</span>
+              <span class="role">Senior engineer</span>
+              <span class="project">Московская биржа · ProIT · Uniqunits</span>
+            </div>
+            <div class="domain-cell">
+              <span class="domain">AI / agentic systems</span>
+              <span class="role">Pilot lead</span>
+              <span class="project">Яндекс CI/CD · FamilyDoctor</span>
+            </div>
+            <div class="domain-cell">
+              <span class="domain">Open source · evolutionary</span>
+              <span class="role">Author</span>
+              <span class="project">AlphaEvolve</span>
+            </div>
+          </div>
+        </div>
+        <div class="meta">Андрей Бескровных &middot; @beskrovnykh &middot; andrew173139@gmail.com</div>
+      </div>
+    </section>
+
+    <!-- 2. THESIS -->
+    <section>
+      <div class="slide-pad center">
+        <div class="eyebrow">Тезис</div>
+        <h1 style="max-width: 22ch;">Беру неизвестную область. Разбираюсь до первых принципов. Довожу до production-системы.</h1>
+        <p style="font-size: 1em; color: var(--muted); margin-top: 1.2em; max-width: 50ch;">
+          BioCompute — пересечение трёх вещей, в каждой из которых у меня подтверждённый опыт: <strong>научные вычисления</strong> (4 года в институте СО РАН), <strong>performance-critical системы</strong> (биржа, real-time платформы), <strong>AI-native инженерия</strong> (Claude Code в проде, агентские пайплайны).
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. SCIENTIFIC FOUNDATION (NEW — elevated from footnote) -->
+    <section>
+      <div class="slide-pad">
+        <div class="eyebrow">Подтверждённый опыт на старте · научная база</div>
+        <h2 style="max-width: 26ch;">4 года инженером-исследователем. Не «слышал о численных методах» — работал с ними как основной профессией.</h2>
+
+        <div class="grid-2" style="margin-top: 1.2em; gap: 3vw;">
+          <ul class="clean">
+            <li><strong>Мехмат НГУ</strong> — Прикладная математика и информатика</li>
+            <li><strong>Институт гидродинамики им. Лаврентьева СО РАН</strong> — 4 года, инженер-исследователь</li>
+            <li>Математические модели <strong>механики сплошных сред</strong></li>
+            <li>Численные методы, моделирование, <strong>научные публикации</strong></li>
+          </ul>
+          <ul class="clean">
+            <li>Решал задачу <strong>существования решений</strong> для моделей роста гиперупругих материалов</li>
+            <li>Разработал алгоритм <strong>приближённого решения</strong></li>
+            <li>Модель <strong>очистки жидкостей от токсичных соединений</strong> с численными экспериментами</li>
+            <li>Стек: <strong>C++, Python, Mathematica, LaTeX</strong></li>
+          </ul>
+        </div>
+
+        <div style="margin-top: 1.2em; padding: 0.8em 1em; background: #eaf3f7; border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0;">
+          <p style="margin: 0; font-size: 0.88em; line-height: 1.45;">
+            <strong>Зачем это для BioCompute.</strong> Большинство инженеров с GPU/HPC опытом не знают численные методы изнутри. Большинство учёных не строили production-системы. У меня обе стороны — это редкая комбинация для BioCompute layer.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PATTERN — compressed, BioCompute-relevant cuts -->
+    <section>
+      <div class="slide-pad">
+        <div class="eyebrow">Паттерн — 13 лет</div>
+        <h2 style="max-width: 22ch;">Каждый год — новая область. Performance-critical и AI-инфра — повторяющаяся нить.</h2>
+        <div style="margin-top: 1em;">
+          <div class="kicker-row">
+            <div class="kicker-year">2014–2018</div>
+            <div class="kicker-text"><strong><span class="kicker-domain">Scientific computing</span>Институт гидродинамики СО РАН</strong><span>Численные методы, моделирование механики сплошных сред, C++, Mathematica. Научные публикации.</span></div>
+          </div>
+          <div class="kicker-row">
+            <div class="kicker-year">2015–2016</div>
+            <div class="kicker-text"><strong><span class="kicker-domain">FinTech infra</span>ARQA Technologies</strong><span>Вычислительные модули брокерской платформы на C++ / Delphi, оптимизация многопоточных алгоритмов, тестовый фреймворк регрессии.</span></div>
+          </div>
+          <div class="kicker-row">
+            <div class="kicker-year">2021–2022</div>
+            <div class="kicker-text"><strong><span class="kicker-domain">GovTech · BPM</span>ЭИИС РИХ ПМС · Минэкономразвития</strong><span>Освоил новый для меня BPM-стек (Camunda) с нуля, выкатил пилот, ушёл в прод. ~500 RPS, 540 Java-классов, 3 контура K8s.</span></div>
+          </div>
+          <div class="kicker-row">
+            <div class="kicker-year">2022–2023</div>
+            <div class="kicker-text"><strong><span class="kicker-domain">High-load · real-time</span>Московская биржа</strong><span>20 микросервисов на реактивном стеке (WebFlux, Project Reactor, Kafka). Биржевая инфраструктура реального времени.</span></div>
+          </div>
+          <div class="kicker-row">
+            <div class="kicker-year">2023</div>
+            <div class="kicker-text"><strong><span class="kicker-domain">AI / RAG</span>Семантический видеопоиск</strong><span>Собственный реранкер без LangChain, двухуровневые embeddings, vector search. 300 запросов/день в проде.</span></div>
+          </div>
+          <div class="kicker-row">
+            <div class="kicker-year">2024–2025</div>
+            <div class="kicker-text"><strong><span class="kicker-domain">AI infra · CI/CD</span>Яндекс</strong><span>Первый в компании пилотировал AI-агентов (Claude Code) в CI/CD: автогенерация тестов, работа с техдолгом. Через год подход стал отраслевым стандартом.</span></div>
+          </div>
+          <div class="kicker-row">
+            <div class="kicker-year">2025–2026</div>
+            <div class="kicker-text"><strong><span class="kicker-domain">Solo · platform · open source</span>BlueFreedom · AlphaEvolve · Uniqunits</strong><span>Solo-платформы, evolutionary search, real-time стриминг рыночных данных, 5M-record in-memory кэш.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DIVIDER — Performance case -->
+    <section class="section-divider">
+      <h4>Case 01 · Performance-critical · 2026</h4>
+      <h1>Uniqunits — real-time платформа</h1>
+      <h3>Real-time рыночные данные, 5M записей в in-memory кэше, multi-AZ. От набора скриптов и одной БД — до отказоустойчивой платформы.</h3>
+    </section>
+
+    <!-- 6. Uniqunits transformation + 5 roles -->
+    <section>
+      <div class="slide-pad">
+        <div class="eyebrow">Lead engineer · solo</div>
+        <h2 style="max-width: 24ch;">5 ролей в одном лице. Продукт в релизе.</h2>
+
+        <div class="grid-2" style="margin-top: 1em; gap: 2.5vw;">
+          <div style="padding: 0.9em 1.1em; background: #f4f1e8; border-left: 3px solid var(--muted); border-radius: 0 6px 6px 0;">
+            <div class="eyebrow" style="font-size: 0.65em; color: var(--muted); margin-bottom: 0.4em;">Было</div>
+            <ul class="clean" style="font-size: 0.9em;">
+              <li>Набор скриптов</li>
+              <li>Одна база данных</li>
+            </ul>
+          </div>
+          <div style="padding: 0.9em 1.1em; background: #eaf3f7; border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0;">
+            <div class="eyebrow" style="font-size: 0.65em; margin-bottom: 0.4em;">Стало</div>
+            <ul class="clean" style="font-size: 0.9em;">
+              <li><strong>5 сервисов</strong>, отказоустойчивый бэкенд</li>
+              <li><strong>5M записей в in-memory кэше</strong>, hot/cold двухуровневый</li>
+              <li><strong>Real-time стриминг</strong>: Databento + cTrader, watchdog + reconnect с экспоненциальным backoff</li>
+              <li>Авто-склейка фьючерсных контрактов при экспирации</li>
+              <li><strong>Multi-AZ</strong> + балансировка между зонами (в процессе)</li>
+              <li><strong>Регрессионный фреймворк</strong> с автовалидаторами и baseline</li>
+            </ul>
+          </div>
+        </div>
+
+        <table class="compare" style="margin-top: 1.2em; font-size: 0.78em;">
+          <thead>
+            <tr>
+              <th style="width: 28%;">Роль</th>
+              <th>Что закрываю один</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="req"><strong style="color: var(--accent-2);">Architect / CTO</strong></td><td class="proof">Архитектура с нуля, multi-AZ, Release Readiness review.</td></tr>
+            <tr><td class="req"><strong style="color: var(--accent-2);">Backend (Python)</strong></td><td class="proof">core, ctrader — сбор данных, 15+ индикаторов, инкрементальные алгоритмы.</td></tr>
+            <tr><td class="req"><strong style="color: var(--accent-2);">Backend (Node.js)</strong></td><td class="proof">WebSocket API, in-memory кэш, JWT/RBAC, биллинг (NowPayments).</td></tr>
+            <tr><td class="req"><strong style="color: var(--accent-2);">DevOps / Platform</strong></td><td class="proof">GitLab CI по 5 проектам, Docker, Infisical, Redis Pub/Sub, горизонтальный scale.</td></tr>
+            <tr><td class="req"><strong style="color: var(--accent-2);">QA / Release</strong></td><td class="proof">Регресс-фреймворк с baseline-сравнением, нагрузочное тестирование, CI-гейты.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="pills" style="margin-top: 0.8em;">
+          <span class="tag">Python</span>
+          <span class="tag">Node.js / TypeScript</span>
+          <span class="tag">PostgreSQL / TimescaleDB</span>
+          <span class="tag">Redis</span>
+          <span class="tag accent">Real-time streaming</span>
+          <span class="tag">WebSocket</span>
+          <span class="tag">Multi-AZ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Uniqunits architecture artifacts -->
+    <section>
+      <div class="slide-pad">
+        <div class="eyebrow">Артефакты · архитектура и поток данных</div>
+        <h2 style="max-width: 28ch;">Документированная система: архитектура, dataflow, схема домена, индикаторы.</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1vw; margin-top: 0.8em; flex: 1; min-height: 0;">
+          <div class="photo-cell" style="background: #0d1117; display: flex; align-items: center; justify-content: center; padding: 0.5em; border: 1px solid var(--line); min-height: 0;">
+            <img src="photos/uniqlab_arch_system.png" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block;" alt="архитектура системы">
+          </div>
+          <div class="photo-cell" style="background: #0d1117; display: flex; align-items: center; justify-content: center; padding: 0.5em; border: 1px solid var(--line); min-height: 0;">
+            <img src="photos/uniqlab_arch_dataflow.png" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block;" alt="поток данных">
+          </div>
+          <div class="photo-cell" style="background: white; display: flex; align-items: center; justify-content: center; padding: 0.5em; border: 1px solid var(--line); min-height: 0;">
+            <img src="photos/uniqlab_crm_schema.png" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block;" alt="схема домена">
+          </div>
+          <div class="photo-cell" style="background: #0d1117; display: flex; align-items: center; justify-content: center; padding: 0.5em; border: 1px solid var(--line); min-height: 0;">
+            <img src="photos/uniqlab_arch_indicators.png" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block;" alt="каталог индикаторов">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. DIVIDER — First principles -->
+    <section class="section-divider">
+      <h4>Case 02 · First principles · 2023–2026</h4>
+      <h1>Не прячусь за фреймворками.</h1>
+      <h3>RAG-реранкинг руками. Эволюционный поиск с нуля. Ровно тот подход, который BioCompute требует от компилятора и оптимизатора пайплайнов.</h3>
+    </section>
+
+    <!-- 9. AlphaEvolve + Video search -->
+    <section>
+      <div class="slide-pad">
+        <div class="grid-2" style="gap: 3vw;">
+          <div style="padding: 1em 1.2em; background: #f6f3ea; border-top: 3px solid var(--accent); border-radius: 6px;">
+            <div class="eyebrow" style="font-size: 0.65em; margin-bottom: 0.4em;">Open source · evolutionary search</div>
+            <h3 style="color: var(--ink); font-size: 1.3em; font-weight: 700; margin: 0 0 0.5em 0;">AlphaEvolve</h3>
+            <p style="font-size: 0.88em; line-height: 1.5; margin: 0 0 0.6em 0;">
+              Ядро эволюционного поиска торговых стратегий. Вдохновлён работой Google DeepMind по автоматическому инжинирингу алгоритмов (AlphaEvolve / FunSearch).
+            </p>
+            <p style="font-size: 0.85em; line-height: 1.5; margin: 0 0 0.6em 0; color: var(--muted);">
+              <strong style="color: var(--ink);">Зачем для BioCompute:</strong> ровно та же задача — эволюционный поиск оптимальных пайплайнов под dataset, фитнес-функция = производительность × корректность результата.
+            </p>
+            <p style="font-size: 0.78em; margin-top: 0.6em;">
+              <a href="https://github.com/bluefreedom-trading/alphaevolve" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: underline;">github.com/bluefreedom-trading/alphaevolve</a>
+            </p>
+          </div>
+
+          <div style="padding: 1em 1.2em; background: #f6f3ea; border-top: 3px solid var(--accent-2); border-radius: 6px;">
+            <div class="eyebrow" style="font-size: 0.65em; margin-bottom: 0.4em;">Production RAG · 2023</div>
+            <h3 style="color: var(--ink); font-size: 1.3em; font-weight: 700; margin: 0 0 0.5em 0;">Семантический видеопоиск</h3>
+            <p style="font-size: 0.88em; line-height: 1.5; margin: 0 0 0.6em 0;">
+              <strong>Без LangChain.</strong> Двухуровневые embeddings (text + meaning), собственный реранкер: <code>0.4 × text + 0.6 × meaning</code>. Pinecone, AWS Chalice (serverless), Step Functions.
+            </p>
+            <p style="font-size: 0.85em; line-height: 1.5; margin: 0; color: var(--muted);">
+              <strong style="color: var(--ink);">300 запросов/день в проде.</strong> 17K текстовых чанков, 109 meaning-векторов. Положительные отзывы пользователей.
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.2em; padding: 0.8em 1em; background: #eaf3f7; border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0;">
+          <p style="margin: 0; font-size: 0.88em; line-height: 1.45;">
+            <strong>Почему это важно для BioCompute.</strong> Вы строите оптимизатор пайплайнов поверх Scanpy / Seurat / RAPIDS. Это та же логика: dataset-aware planning, выбор алгоритма по метрикам, evolutionary search в пространстве конфигураций. У меня уже есть рабочее ядро эволюционного поиска и опыт построения собственных reranker-ов вместо чёрных ящиков.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. AI-native pipeline -->
+    <section>
+      <div class="slide-pad">
+        <div class="eyebrow">Как я работаю · AI-native pipeline</div>
+        <h2 style="max-width: 26ch;">AI — часть конвейера, не помощник. Spec-based и constraint-based разработка.</h2>
+
+        <div class="grid-2" style="margin-top: 1em; gap: 2.5vw;">
+          <ul class="clean">
+            <li><strong>Claude Code (CLI и SDK)</strong> — основной движок: код, рефакторинг, дебаг, чужие кодовые базы</li>
+            <li><strong>Кастомные агенты, скиллы, slash-команды, хуки</strong> под конкретный проект</li>
+            <li><strong>Spec-first / constraint-first</strong>: формулирую инварианты, потом отдаю агенту</li>
+            <li><strong>AI-native codebase</strong>: <code>CLAUDE.md</code> + <code>AGENTS.md</code> в каждом сервисе</li>
+          </ul>
+          <ul class="clean">
+            <li><strong>Boilerplate, endpoints, configs</strong> — AI в 3–5× быстрее</li>
+            <li><strong>Бизнес-логика</strong> — AI в 1.5–2× быстрее. Архитектура и решения остаются за мной</li>
+            <li><strong>В Яндексе</strong> первым внедрил Claude Code в CI/CD как пилот</li>
+            <li><strong>FamilyDoctor</strong> — собственный продакшн-агент: AI-терапевт на Claude Code SDK с файловой памятью</li>
+          </ul>
+        </div>
+
+        <div style="margin-top: 1.2em; padding: 0.8em 1em; background: #eaf3f7; border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0;">
+          <p style="margin: 0; font-size: 0.88em; line-height: 1.45;">
+            <strong>Зачем для BioCompute.</strong> Один человек на 5 ролей — рабочая модель для 0→1 платформы, когда найм затратен и медленнее цикла «гипотеза → код → бенчмарк». Это не маркетинг — это то, как я уже строю Uniqunits и BlueFreedom.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Match table — Requirements ↔ Proof -->
+    <section>
+      <div class="slide-pad">
+        <div class="eyebrow">Сведение · BioCompute requirements ↔ proof</div>
+        <table class="compare">
+          <thead>
+            <tr><th style="width: 38%;">Запрос</th><th>Доказательство</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="req">Системное мышление, первые принципы</td>
+              <td class="proof"><strong>Мехмат НГУ + Институт гидродинамики СО РАН</strong> · математические модели, численные методы. <strong>AlphaEvolve</strong> и реранкер видеопоиска — построены без чёрных ящиков.</td>
+            </tr>
+            <tr>
+              <td class="req">Performance-critical системы</td>
+              <td class="proof"><strong>Московская биржа</strong> — 20 микросервисов на реактивном стеке. <strong>Uniqunits</strong> — 5M записей in-memory, real-time стриминг с watchdog. <strong>ARQA</strong> — оптимизация многопоточных вычислительных модулей на C++.</td>
+            </tr>
+            <tr>
+              <td class="req">High-load / микросервисы / распределённые системы</td>
+              <td class="proof"><strong>BlueFreedom</strong> — 14 микросервисов, event-driven (Redis Pub/Sub), 75K LOC. <strong>ProIT</strong> — 540 Java-классов, K8s, ~500 RPS, реактивный стек.</td>
+            </tr>
+            <tr>
+              <td class="req">ML-инфраструктура / pipelines</td>
+              <td class="proof"><strong>Видеопоиск</strong> — двухуровневый pipeline эмбеддингов, Pinecone, AWS Step Functions. <strong>AlphaEvolve</strong> — эволюционный поиск, фитнес-функции. Промышленные RAG-сервисы в проде.</td>
+            </tr>
+            <tr>
+              <td class="req">Numerical methods / scientific computing</td>
+              <td class="proof"><strong>Институт гидродинамики СО РАН — 4 года</strong>. C++, Mathematica, численные эксперименты, публикации по моделям механики сплошных сред.</td>
+            </tr>
+            <tr>
+              <td class="req">0→1 builder, комфорт с неопределённостью</td>
+              <td class="proof"><strong>BlueFreedom</strong> · <strong>Uniqunits</strong> · <strong>FamilyDoctor</strong> · <strong>Видеопоиск</strong> — 4 продукта от идеи до прода solo. <strong>Camunda</strong> в ProIT — освоил с нуля, вышел в прод.</td>
+            </tr>
+            <tr>
+              <td class="req">AI / agentic culture</td>
+              <td class="proof"><strong>Яндекс CI/CD</strong> — первый внедрил Claude Code, через год стандарт. <strong>FamilyDoctor</strong> — продакшн-агент. AI-native кодовые базы во всех проектах.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 12. Honest gaps -->
+    <section>
+      <div class="slide-pad">
+        <div class="eyebrow">Честно про разрывы</div>
+        <h2 style="max-width: 26ch;">Где у меня нет опыта — и что компенсирует.</h2>
+
+        <table class="compare" style="margin-top: 1em;">
+          <tbody>
+            <tr>
+              <td class="req"><strong>CUDA / Triton — hands-on</strong></td>
+              <td class="proof">С GPU работал как потребитель (инференс, embeddings). Ядра не писал. Базы есть: численные методы, C++, многопоточное программирование, оптимизация на ARQA. Готов входить с первой недели.</td>
+            </tr>
+            <tr>
+              <td class="req"><strong>RAPIDS / FAISS / distributed training</strong></td>
+              <td class="proof">На промышленном уровне не строил. Использовал готовые distributed-системы (Kafka, Redis Pub/Sub, Step Functions). ML-инфра уровня PyTorch DDP — отдельная область, осваиваю.</td>
+            </tr>
+            <tr>
+              <td class="req"><strong>Биоинформатика</strong></td>
+              <td class="proof">С нуля. Scanpy / Seurat — изучу с первой недели. Здесь полагаюсь на научного лида и быстро втягиваюсь — паттерн «новая область за квартал» подтверждён биографией.</td>
+            </tr>
+            <tr>
+              <td class="req"><strong>Sparse matrices / graph algorithms на масштабе</strong></td>
+              <td class="proof">Академический уровень есть (численные методы, разреженные системы), production-уровня — нет. Готов закрывать вместе с CUDA-стеком.</td>
+            </tr>
+            <tr>
+              <td class="req"><strong>Формальный CTO 3+ года в команде</strong></td>
+              <td class="proof">CTO в текущем Uniqunits — solo. Tech lead в Salomander — короткий период. Сильнее как builder, чем people manager — это осознанный выбор. <strong>Oркестрация агентских систем</strong> у меня заменяет часть классического management.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top: 1.2em; padding: 0.9em 1.1em; background: #eaf3f7; border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0;">
+          <p style="margin: 0; font-size: 0.92em; line-height: 1.5;">
+            Если ищете лида с готовым CUDA + bio + RAPIDS — я не подхожу. Если ищете <strong>системного инженера с математической базой, опытом 0→1 и быстрым входом в новые области</strong> — давайте разговаривать.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Closing — long-term commitment -->
+    <section style="background: var(--ink); color: var(--paper); padding: 0; height: 100%;">
+      <div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8vh 6vw; box-sizing: border-box;">
+        <div style="font-size: 0.8em; color: #4fb3d4; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; margin-bottom: 1.2em;">Готов идти в долгую</div>
+
+        <h1 style="color: var(--paper); font-size: 2.6em; max-width: 24ch; margin: 0 0 1.2em 0; line-height: 1.15;">
+          Иду в эту историю на годы — если договоримся и минусы не смутят.
+        </h1>
+
+        <p style="font-size: 1.1em; color: var(--paper); opacity: 0.85; max-width: 50ch; margin: 0 auto 1.8em auto; line-height: 1.55;">
+          Подтверждённый опыт на старте: <strong style="color: #4fb3d4;">мехмат + 4 года в Институте гидродинамики СО РАН</strong>, performance-critical системы (биржа, real-time), AI-native pipeline в проде.
+        </p>
+
+        <p style="font-size: 1em; color: var(--paper); opacity: 0.75; max-width: 52ch; margin: 0 auto 2em auto; line-height: 1.55;">
+          Готов начать с пилот-задачи: возьмите узкий performance-кейс из BioCompute Optimizer, договоримся о критериях, поставлю результат за 2–3 недели. Если эта работа подтверждает остальное — продолжаем как лид.
+        </p>
+
+        <a href="https://t.me/beskrovnykh" target="_blank" rel="noopener" style="display: inline-block; padding: 1em 2em; background: var(--accent); color: var(--paper); font-size: 1.3em; font-weight: 700; text-decoration: none; border-radius: 8px; letter-spacing: 0.01em; box-shadow: 0 6px 24px rgba(29,110,140,0.4);">
+          → t.me/beskrovnykh
+        </a>
+
+        <div style="margin-top: 2.5em; display: flex; gap: 2.5em; font-size: 0.85em; color: var(--paper); flex-wrap: wrap; justify-content: center;">
+          <div><span style="opacity: 0.55;">Email</span>&nbsp; andrew173139@gmail.com</div>
+          <div><span style="opacity: 0.55;">Phone</span>&nbsp; +7 (923) 182-14-08</div>
+          <div><span style="opacity: 0.55;">GitHub</span>&nbsp; <a href="https://github.com/beskrovnykh" target="_blank" rel="noopener" style="color: #4fb3d4; text-decoration: underline;">github.com/beskrovnykh</a></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    transitionSpeed: 'default',
+    width: 1440,
+    height: 900,
+    margin: 0,
+    minScale: 0.08,
+    maxScale: 2.5,
+    touch: true
+  });
+</script>
+
+</body>
+</html>
